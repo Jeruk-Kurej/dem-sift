@@ -9,7 +9,7 @@ namespace DEMSIFT.Training
         private const float MaxTurnPerSample = 120f * Mathf.Deg2Rad;
         private const float MinStepDistance = 2f;
         private const float MinDuration = 0.25f;
-        private const float StrokeIdleTime = 0.25f;
+        private const float IdleTime = 0.25f;
         private const float MinStrokeLength = 40f;
         private const int MaxStrokeTurns = 2;
 
@@ -49,10 +49,12 @@ namespace DEMSIFT.Training
             times.Clear();
         }
 
+        private bool IsIdle(float now) => now - lastTime > IdleTime;
+
         // --- Scoring (0 = no match, 1 = clear match) ---
-        public float Score(BrushMotion motion)
+        public float Score(BrushMotion motion, float now)
         {
-            if (positions.Count < 4) return 0f;
+            if (positions.Count < 4 || IsIdle(now)) return 0f;
 
             Features f = Measure(positions);
             float duration = Mathf.Max(lastTime - times.Peek(), MinDuration);
@@ -71,7 +73,7 @@ namespace DEMSIFT.Training
         // --- Single strokes (a hand cannot lift, so only the latest stroke counts) ---
         public float ScoreStroke(float now)
         {
-            if (positions.Count < 3 || now - lastTime > StrokeIdleTime) return 0f;
+            if (positions.Count < 3 || IsIdle(now)) return 0f;
 
             Vector2[] points = positions.ToArray();
             Features all = Measure(points);

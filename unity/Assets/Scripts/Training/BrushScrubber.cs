@@ -59,7 +59,7 @@ namespace DEMSIFT.Training
             classifier.Add(point / Mathf.Max(input.MotionScale, 0.01f), Time.unscaledTime);
             Score = input.IsContinuous && motion == BrushMotion.Sweep
                 ? classifier.ScoreStroke(Time.unscaledTime)
-                : classifier.Score(motion);
+                : classifier.Score(motion, Time.unscaledTime);
 
             IsInZone = false;
             foreach (PlaqueZone zone in zones)
