@@ -1769,7 +1769,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -430}
+  m_AnchoredPosition: {x: 0, y: -492}
   m_SizeDelta: {x: 1560, y: 54.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1880011968
@@ -1792,7 +1792,7 @@ MonoBehaviour:
   noHandText: Angkat tanganmu ke depan kamera ya!
   tooFarText: Dekatkan tanganmu ke kamera ya!
   tooCloseText: Mundur sedikit ya!
-  showNumbers: 1
+  showNumbers: 0
 --- !u!114 &1880011969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1823,7 +1823,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 1733593
-  m_fontColor: {r: 0.85, g: 0.45, b: 0.1, a: 0}
+  m_fontColor: {r: 0.85, g: 0.45, b: 0.1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
