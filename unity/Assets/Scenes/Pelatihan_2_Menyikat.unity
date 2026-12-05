@@ -1476,6 +1476,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Training.BrushCursor
   input: {fileID: 212689880}
+  controller: {fileID: 212689874}
   idleScale: 0.9
   brushingScale: 1.05
   scaleSpeed: 12
