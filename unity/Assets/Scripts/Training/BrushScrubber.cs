@@ -57,7 +57,9 @@ namespace DEMSIFT.Training
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(zoneLayer, input.ScreenPosition, null, out Vector2 point);
             classifier.Add(point / Mathf.Max(input.MotionScale, 0.01f), Time.unscaledTime);
-            Score = classifier.Score(motion);
+            Score = input.IsContinuous && motion == BrushMotion.Sweep
+                ? classifier.ScoreStroke(Time.unscaledTime)
+                : classifier.Score(motion);
 
             IsInZone = false;
             foreach (PlaqueZone zone in zones)

@@ -40,6 +40,8 @@ namespace DEMSIFT.Training
             ? screenPosition
             : Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 
+        public override bool IsContinuous => UsingHand;
+
         public override float MotionScale => UsingHand && palmSize > 0f
             ? Mathf.Clamp(palmSize / referencePalmSize, minMotionScale, maxMotionScale)
             : 1f;

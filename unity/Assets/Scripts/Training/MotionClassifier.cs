@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DEMSIFT.Training
@@ -8,6 +9,9 @@ namespace DEMSIFT.Training
         private const float MaxTurnPerSample = 120f * Mathf.Deg2Rad;
         private const float MinStepDistance = 2f;
         private const float MinDuration = 0.25f;
+        private const float StrokeIdleTime = 0.25f;
+        private const float MinStrokeLength = 40f;
+        private const int MaxStrokeTurns = 2;
 
         private readonly Queue<Vector2> positions = new();
         private readonly Queue<float> times = new();
@@ -50,7 +54,7 @@ namespace DEMSIFT.Training
         {
             if (positions.Count < 4) return 0f;
 
-            Features f = Measure();
+            Features f = Measure(positions);
             float duration = Mathf.Max(lastTime - times.Peek(), MinDuration);
             if (f.Path / duration < minSpeed) return 0f;
 
@@ -62,6 +66,57 @@ namespace DEMSIFT.Training
                 BrushMotion.Sweep => SweepScore(f),
                 _ => 0f,
             };
+        }
+
+        // --- Single strokes (a hand cannot lift, so only the latest stroke counts) ---
+        public float ScoreStroke(float now)
+        {
+            if (positions.Count < 3 || now - lastTime > StrokeIdleTime) return 0f;
+
+            Vector2[] points = positions.ToArray();
+            Features all = Measure(points);
+            int start = FindStrokeStart(points, all.TravelY >= all.TravelX ? 1 : 0, out int turns);
+            if (turns > MaxStrokeTurns) return 0f;
+
+            Features stroke = Measure(points.Skip(start));
+            if (stroke.Net.magnitude < MinStrokeLength) return 0f;
+
+            float duration = Mathf.Max(lastTime - times.ElementAt(start), MinDuration);
+            return stroke.Path / duration < minSpeed ? 0f : SweepScore(stroke);
+        }
+
+        private static int FindStrokeStart(Vector2[] points, int axis, out int turns)
+        {
+            int start = 0;
+            int extreme = 0;
+            float direction = 0f;
+            turns = 0;
+
+            for (int i = 1; i < points.Length; i++)
+            {
+                float advance = points[i][axis] - points[extreme][axis];
+
+                if (direction == 0f)
+                {
+                    if (Mathf.Abs(advance) < MinStrokeLength) continue;
+
+                    direction = Mathf.Sign(advance);
+                    extreme = i;
+                }
+                else if (advance * direction > 0f)
+                {
+                    extreme = i;
+                }
+                else if (advance * direction < -MinStrokeLength)
+                {
+                    turns++;
+                    direction = -direction;
+                    start = extreme;
+                    extreme = i;
+                }
+            }
+
+            return start;
         }
 
         private static float AxisScore(float along, float across, int reversals)
@@ -96,7 +151,7 @@ namespace DEMSIFT.Training
             public Vector2 Net;
         }
 
-        private Features Measure()
+        private static Features Measure(IEnumerable<Vector2> samples)
         {
             Features f = default;
             Vector2? previous = null;
@@ -105,7 +160,7 @@ namespace DEMSIFT.Training
             float signX = 0f;
             float signY = 0f;
 
-            foreach (Vector2 position in positions)
+            foreach (Vector2 position in samples)
             {
                 if (previous == null)
                 {
