@@ -3758,7 +3758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8b4b5dcfccff4322ad958e1a8e743c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Admin.PinGate
-  pin: 12345
+  pin: 73194
   pinInput: {fileID: 467931492}
   wrongPinHint: {fileID: 2086554717}
   unlocked:
