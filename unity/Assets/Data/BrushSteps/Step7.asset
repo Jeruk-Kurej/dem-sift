@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2b2678d0fb44e4d8da4d8282564883, type: 3}
   m_Name: Step7
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Training.BrushStepData
-  instruction: Sikat bagian dalam gigi atas dan bawah dengan gerakan menyapu
-  motionLabel: 'Gerakan: menyapu'
-  hint: Tarik sikatnya ke satu arah, lepas, lalu ulangi ya!
+  instruction: Sikat bagian dalam gigi atas dan bawah
+  motionLabel: 'Gerakan: naik-turun atau memutar'
+  hint: Coba gerakkan sikatnya naik-turun atau memutar kecil ya!
   mouthImage: {fileID: 21300000, guid: eed8d41c179d24736b11a8dfd7a0d0fe, type: 3}
   zones:
   - serializedVersion: 2
@@ -27,5 +27,5 @@ MonoBehaviour:
     y: 0.13179916
     width: 0.5349794
     height: 0.15690376
-  motion: 3
+  motion: 4
   parTime: 15

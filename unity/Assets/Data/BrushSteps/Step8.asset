@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Step8
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Training.BrushStepData
   instruction: Jangan lupa sikat langit-langit mulut
-  motionLabel: 'Gerakan: bolak-balik'
-  hint: Coba gerakkan sikatnya bolak-balik ya!
+  motionLabel: 'Gerakan: naik-turun atau memutar'
+  hint: Coba gerakkan sikatnya naik-turun atau memutar kecil ya!
   mouthImage: {fileID: 21300000, guid: fb06da56156fb46c59eaa545e07ba471, type: 3}
   zones:
   - serializedVersion: 2
@@ -22,5 +22,5 @@ MonoBehaviour:
     y: 0.5425532
     width: 0.4522613
     height: 0.20212767
-  motion: 1
+  motion: 4
   parTime: 15

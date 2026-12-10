@@ -60,6 +60,7 @@ namespace DEMSIFT.Training
                 BrushMotion.BackForth => AxisScore(f.TravelX, f.TravelY, f.ReversalsX),
                 BrushMotion.Circle => CircleScore(f),
                 BrushMotion.Sweep => SweepScore(f),
+                BrushMotion.UpDownOrCircle => Mathf.Max(AxisScore(f.TravelY, f.TravelX, f.ReversalsY), CircleScore(f)),
                 _ => 0f,
             };
         }

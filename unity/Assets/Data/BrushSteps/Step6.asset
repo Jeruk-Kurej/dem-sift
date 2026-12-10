@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Step6
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Training.BrushStepData
   instruction: Sikat permukaan gigi untuk mengunyah (kanan atas, kanan bawah, kiri atas, kiri bawah)
-  motionLabel: 'Gerakan: bolak-balik'
-  hint: Coba gerakkan sikatnya bolak-balik ya!
+  motionLabel: 'Gerakan: naik-turun atau memutar'
+  hint: Coba gerakkan sikatnya naik-turun atau memutar kecil ya!
   mouthImage: {fileID: 21300000, guid: eed8d41c179d24736b11a8dfd7a0d0fe, type: 3}
   zones:
   - serializedVersion: 2
@@ -37,5 +37,5 @@ MonoBehaviour:
     y: 0.24686192
     width: 0.18518518
     height: 0.19874477
-  motion: 1
+  motion: 4
   parTime: 15
