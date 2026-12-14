@@ -8,6 +8,7 @@ namespace DEMSIFT.Training
         BackForth,
         Circle,
         Sweep,
+        UpDownOrCircle,
     }
 
     [CreateAssetMenu(fileName = "NewBrushStep", menuName = "DEM-SIFT/Brush Step")]

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Step9
   m_EditorClassIdentifier: Assembly-CSharp::DEMSIFT.Training.BrushStepData
   instruction: Terakhir, sikat lidah untuk napas lebih segar
-  motionLabel: 'Gerakan: menyapu'
-  hint: Tarik sikatnya dari belakang ke depan, lepas, lalu ulangi ya!
+  motionLabel: 'Gerakan: naik-turun atau memutar'
+  hint: Coba gerakkan sikatnya naik-turun atau memutar kecil ya!
   mouthImage: {fileID: 21300000, guid: 0ab978c9c89544ef8985d14037e8d035, type: 3}
   zones:
   - serializedVersion: 2
@@ -22,5 +22,5 @@ MonoBehaviour:
     y: 0.13674033
     width: 0.41469195
     height: 0.38674033
-  motion: 3
+  motion: 4
   parTime: 15
